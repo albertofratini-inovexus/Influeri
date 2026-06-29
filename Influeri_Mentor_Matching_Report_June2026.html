@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Influeri — Mentor Matching Report | Inovexus | June 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;line-height:1.6;color:#1a1a2e;background:#f0f4f8}
+.container{max-width:1440px;margin:0 auto;background:#fff;box-shadow:0 0 40px rgba(0,0,0,0.12)}
+
+/* HEADER */
+header{background:linear-gradient(135deg,#1a0533 0%,#2d1054 50%,#3b1876 100%);color:#fff;padding:3rem 2.5rem;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;top:-40px;right:-40px;width:320px;height:320px;background:radial-gradient(circle,rgba(255,100,200,0.15) 0%,transparent 70%);border-radius:50%}
+header::after{content:'';position:absolute;bottom:-60px;left:30%;width:280px;height:280px;background:radial-gradient(circle,rgba(180,100,255,0.12) 0%,transparent 70%);border-radius:50%}
+.header-badge{display:inline-block;background:rgba(255,100,200,0.2);border:1px solid rgba(255,100,200,0.5);color:#ff9de2;font-size:0.75rem;font-weight:700;letter-spacing:2px;padding:4px 14px;border-radius:20px;margin-bottom:1rem;text-transform:uppercase}
+header h1{font-family:'DM Serif Display',serif;font-size:2.9rem;font-weight:400;letter-spacing:-0.5px;margin-bottom:0.3rem}
+header h1 strong{font-style:italic;color:#e879f9}
+.header-sub{font-size:1.1rem;opacity:0.85;margin-bottom:1.5rem;color:#d4b3ff}
+.header-meta{display:flex;gap:2.5rem;font-size:0.88rem;opacity:0.65;border-top:1px solid rgba(255,255,255,0.12);padding-top:1rem;flex-wrap:wrap}
+
+/* NAV */
+.sticky-nav{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,#1a0533,#3b1876);display:flex;gap:0;border-bottom:2px solid rgba(232,121,249,0.3);overflow-x:auto}
+.nav-link{padding:0.8rem 1.5rem;color:rgba(255,255,255,0.72);text-decoration:none;font-size:0.8rem;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;border-right:1px solid rgba(255,255,255,0.1);transition:all 0.2s;white-space:nowrap}
+.nav-link:hover,.nav-link:focus{background:rgba(232,121,249,0.15);color:#e879f9}
+
+/* KPI BAR */
+.kpi-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:linear-gradient(135deg,#1a0533,#3b1876)}
+.kpi-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.8rem 1rem;text-decoration:none;color:#fff;border-right:1px solid rgba(255,255,255,0.1);transition:all 0.3s;cursor:pointer;background:transparent;border-top:none;border-bottom:none;border-left:none;font-family:inherit}
+.kpi-btn:last-child{border-right:none}
+.kpi-btn:hover{background:rgba(232,121,249,0.12)}
+.kpi-num{font-family:'DM Serif Display',serif;font-size:2.8rem;font-weight:400;color:#e879f9;line-height:1}
+.kpi-label{font-size:0.75rem;opacity:0.78;margin-top:0.3rem;text-transform:uppercase;letter-spacing:1.2px;text-align:center}
+.kpi-sub{font-size:0.68rem;opacity:0.48;margin-top:0.2rem;text-align:center}
+
+/* CONFIDENCE BANNER */
+.confidence-banner{background:linear-gradient(135deg,#1a0533 0%,#2d1054 100%);color:#fff;padding:2rem 2.5rem;display:flex;align-items:center;gap:2rem;border-bottom:3px solid rgba(232,121,249,0.35);flex-wrap:wrap}
+.conf-left{flex:1}
+.conf-left h3{font-family:'DM Serif Display',serif;font-size:1.25rem;color:#e879f9;margin-bottom:0.5rem}
+.conf-left p{font-size:0.88rem;opacity:0.8;line-height:1.65;max-width:820px}
+.conf-score-box{text-align:center;min-width:120px}
+.conf-score-num{font-family:'DM Serif Display',serif;font-size:3.5rem;color:#e879f9;line-height:1}
+.conf-score-label{font-size:1.1rem;opacity:0.55;color:#fff}
+.conf-score-sub{font-size:0.72rem;opacity:0.5;color:#d4b3ff;margin-top:4px}
+
+/* SECTIONS */
+.section{padding:2.5rem 2.5rem}
+.section-alt{background:#f8f5ff}
+.section-header{margin-bottom:1.8rem}
+.section-tag{display:inline-block;background:#ede0ff;color:#4a1d96;font-size:0.7rem;font-weight:700;letter-spacing:1.5px;padding:3px 10px;border-radius:20px;text-transform:uppercase;margin-bottom:0.6rem}
+.section-header h2{font-family:'DM Serif Display',serif;font-size:1.8rem;color:#1a0533;margin-bottom:0.3rem}
+.section-header p{color:#6b5b8a;font-size:0.9rem}
+
+/* MENTORING AREAS */
+.areas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.area-card{background:#fff;border:1px solid #ddd3ef;border-radius:12px;padding:1.5rem;border-top:4px solid;position:relative;overflow:hidden}
+.area-card:nth-child(1){border-top-color:#e879f9}
+.area-card:nth-child(2){border-top-color:#7c3aed}
+.area-card:nth-child(3){border-top-color:#a855f7}
+.area-num{font-family:'DM Serif Display',serif;font-size:2.5rem;color:#ede0ff;position:absolute;top:0.5rem;right:1rem;line-height:1}
+.area-module{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#7c3aed;margin-bottom:0.4rem}
+.area-card h3{font-size:1.1rem;font-weight:600;color:#1a0533;margin-bottom:0.5rem}
+.area-card p{font-size:0.85rem;color:#4a3f6b;line-height:1.55;margin-bottom:0.8rem}
+.area-kpi{background:#f5f0ff;border-radius:8px;padding:0.5rem 0.8rem;font-size:0.8rem;color:#4a1d96;font-weight:600}
+.area-kpi span{opacity:0.6;font-weight:400}
+
+/* MENTOR CARDS */
+.mentors-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.mentor-card{background:#fff;border:1px solid #ddd3ef;border-radius:12px;padding:1.3rem 1.4rem;border-left:4px solid #e879f9;transition:box-shadow 0.2s}
+.mentor-card:hover{box-shadow:0 4px 20px rgba(124,58,237,0.12)}
+.mentor-card.qualified{border-left-color:#a855f7}
+.mentor-header{display:flex;align-items:flex-start;gap:1rem;margin-bottom:0.8rem}
+.mentor-score-badge{min-width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#1a0533,#3b1876);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mentor-score-badge .score{font-family:'DM Serif Display',serif;font-size:1.4rem;color:#e879f9;line-height:1}
+.mentor-score-badge .score-label{font-size:0.55rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.5px}
+.mentor-info{flex:1}
+.mentor-name{font-weight:700;font-size:1rem;color:#1a0533;margin-bottom:0.1rem}
+.mentor-linkedin{font-size:0.75rem;color:#7c3aed;text-decoration:none;display:block}
+.mentor-linkedin:hover{text-decoration:underline}
+.mentor-location{font-size:0.75rem;color:#8b7aa6;display:flex;align-items:center;gap:4px}
+.mentor-area-tag{font-size:0.68rem;font-weight:700;letter-spacing:1px;padding:2px 8px;border-radius:10px;text-transform:uppercase;background:#ede0ff;color:#4a1d96}
+.mentor-rationale{font-size:0.83rem;color:#3d3358;line-height:1.55;margin-bottom:0.8rem}
+.mentor-tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:0.68rem;padding:2px 8px;border-radius:10px;font-weight:500}
+.tag-sector{background:#ede0ff;color:#4a1d96}
+.tag-skill{background:#fce7ff;color:#86198f}
+.tag-geo{background:#f0fdf4;color:#166534}
+.conf-bar{height:4px;border-radius:2px;background:#ede0ff;margin-top:0.6rem;overflow:hidden}
+.conf-fill{height:100%;background:linear-gradient(90deg,#7c3aed,#e879f9);border-radius:2px;transition:width 0.5s}
+
+/* PERKS */
+.perks-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+.perk-card{background:#fff;border:1px solid #ddd3ef;border-radius:12px;padding:1.2rem;text-align:center;border-top:3px solid #e879f9}
+.perk-icon{font-size:1.8rem;margin-bottom:0.5rem}
+.perk-card h4{font-size:0.88rem;font-weight:700;color:#1a0533;margin-bottom:0.4rem}
+.perk-card p{font-size:0.78rem;color:#5a4d7a;line-height:1.45}
+.perk-label{font-size:0.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7c3aed;margin-bottom:0.3rem}
+
+/* CHARTS */
+.charts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.chart-card{background:#fff;border:1px solid #ddd3ef;border-radius:12px;padding:1.4rem}
+.chart-card h4{font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#4a1d96;margin-bottom:1rem;border-bottom:1px solid #ede0ff;padding-bottom:0.5rem}
+.chart-card canvas{max-height:200px}
+.chart-wide{grid-column:span 2}
+.chart-full{grid-column:span 3}
+
+/* SECTION DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,#ddd3ef,transparent);margin:0 2.5rem}
+
+/* TOP BADGE */
+.top-badge{display:inline-block;background:linear-gradient(135deg,#1a0533,#3b1876);color:#e879f9;font-size:0.65rem;font-weight:700;letter-spacing:1px;padding:2px 8px;border-radius:10px;text-transform:uppercase;margin-left:6px}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{height:4px;width:4px}
+::-webkit-scrollbar-track{background:#f5f0ff}
+::-webkit-scrollbar-thumb{background:#a855f7;border-radius:4px}
+
+@media(max-width:900px){
+  .areas-grid,.mentors-grid,.charts-grid,.perks-grid{grid-template-columns:1fr}
+  .kpi-bar{grid-template-columns:repeat(2,1fr)}
+  .chart-wide,.chart-full{grid-column:span 1}
+  header h1{font-size:2rem}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- HEADER -->
+<header>
+  <div class="header-badge">Inovexus · Founders Club · IC Grade</div>
+  <h1>Mentor Matching Report — <strong>Influeri</strong></h1>
+  <p class="header-sub">Creator Marketing Automation Platform · Enterprise Sales · US Expansion · Seed Extension</p>
+  <div class="header-meta">
+    <span>📅 Issued: June 29, 2026</span>
+    <span>🗃 Mentors Evaluated: 505</span>
+    <span>📍 Stockholm, Sweden</span>
+    <span>💶 Round: €500K Bridge @ €10M pre-money</span>
+    <span>🎯 Focus: Enterprise Sales · Marketing · International Scaling</span>
+  </div>
+</header>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <a href="#kpis" class="nav-link">KPIs</a>
+  <a href="#mentoring-areas" class="nav-link">Mentoring Areas</a>
+  <a href="#top-mentors" class="nav-link">Top Mentors</a>
+  <a href="#qualified-mentors" class="nav-link">Qualified Mentors</a>
+  <a href="#perks" class="nav-link">Suggested Perks</a>
+  <a href="#dashboard" class="nav-link">Dashboard</a>
+</nav>
+
+<!-- KPI BAR -->
+<div id="kpis" class="kpi-bar">
+  <button class="kpi-btn" onclick="document.getElementById('top-mentors').scrollIntoView({behavior:'smooth'})">
+    <div class="kpi-num">13</div>
+    <div class="kpi-label">Top Mentors</div>
+    <div class="kpi-sub">Score ≥ 8.5 / 10</div>
+  </button>
+  <button class="kpi-btn" onclick="document.getElementById('qualified-mentors').scrollIntoView({behavior:'smooth'})">
+    <div class="kpi-num">20</div>
+    <div class="kpi-label">Qualified Mentors</div>
+    <div class="kpi-sub">Score 7.0 – 8.4</div>
+  </button>
+  <button class="kpi-btn" onclick="document.getElementById('kpis').scrollIntoView({behavior:'smooth'})">
+    <div class="kpi-num">6.5%</div>
+    <div class="kpi-label">Match Rate</div>
+    <div class="kpi-sub">33 / 505 mentors qualified</div>
+  </button>
+  <button class="kpi-btn" onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})">
+    <div class="kpi-num">79</div>
+    <div class="kpi-label">Global Confidence</div>
+    <div class="kpi-sub">Out of 100 · Strong</div>
+  </button>
+</div>
+
+<!-- CONFIDENCE BANNER -->
+<div class="confidence-banner">
+  <div class="conf-left">
+    <h3>Global Confidence Score — 79 / 100</h3>
+    <p>Influeri benefits from strong mentor-market alignment, particularly in enterprise sales and digital marketing. The creator economy and influencer marketing space is niche but covered by two standout mentors with direct platform-building experience (TikTok, creator commerce). The primary constraint is the relative scarcity of US-based mentors with influencer industry depth, which is partially offset by advisors already in the cap table (Zara Larsson, Johnny Warström). The enterprise sales mentor pool is deep and directly addresses Nicholas's self-identified skill gap. Score interpretation: 79 = high confidence in assembling a strong mentoring team of 3–5 across all three defined areas, with &gt;90% probability of enterprise impact within 6 months.</p>
+  </div>
+  <div class="conf-score-box">
+    <div class="conf-score-num">79</div>
+    <div class="conf-score-label">/ 100</div>
+    <div class="conf-score-sub">Global Confidence</div>
+  </div>
+</div>
+
+<!-- STARTUP PROFILE -->
+<div class="section section-alt">
+  <div class="section-header">
+    <div class="section-tag">Startup Profile</div>
+    <h2>Influeri — Ground Truth Analysis</h2>
+    <p>Derived from deal memo, two sourcing call transcripts (Jens & Annika sessions, May 2026), and company documentation</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem">
+    <div style="background:#fff;border:1px solid #ddd3ef;border-radius:12px;padding:1.3rem">
+      <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#7c3aed;margin-bottom:0.5rem">Company</div>
+      <strong style="display:block;font-size:1rem;color:#1a0533;margin-bottom:0.4rem">Influeri</strong>
+      <p style="font-size:0.82rem;color:#5a4d7a">Creator marketing automation platform — automates the full campaign workflow from creator discovery through contracts, payments, and reporting. Operating as a high-margin marketplace (47% avg. take rate).</p>
+    </div>
+    <div style="background:#fff;border:1px solid #ddd3ef;border-radius:12px;padding:1.3rem">
+      <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#7c3aed;margin-bottom:0.5rem">Traction</div>
+      <strong style="display:block;font-size:1rem;color:#1a0533;margin-bottom:0.4rem">€2M ARR (May 2026)</strong>
+      <p style="font-size:0.82rem;color:#5a4d7a">150 paying customers, 1,000+ onboarded brands. €1M ARR enterprise deal closed May 2026. €800–900K ARR deal won, €300K verbal yes pending. Approaching EBITDA breakeven.</p>
+    </div>
+    <div style="background:#fff;border:1px solid #ddd3ef;border-radius:12px;padding:1.3rem">
+      <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#7c3aed;margin-bottom:0.5rem">Strategic Ask</div>
+      <strong style="display:block;font-size:1rem;color:#1a0533;margin-bottom:0.4rem">Smart Capital + Mentorship</strong>
+      <p style="font-size:0.82rem;color:#5a4d7a">Nicholas (Founder) explicitly cited enterprise sales as his #1 skill gap. Planning US relocation (SF) in autumn 2026. Needs enterprise outbound strategy, sales cycle navigation, and US/Series A preparation.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MENTORING AREAS -->
+<div id="mentoring-areas" class="section">
+  <div class="section-header">
+    <div class="section-tag">Mentoring Plan</div>
+    <h2>3 Mentoring Areas · KPIs & Rationale</h2>
+    <p>Selected from Inovexus reference framework; directly tied to stated bottlenecks from sourcing call transcripts</p>
+  </div>
+  <div class="areas-grid">
+    <div class="area-card">
+      <div class="area-num">01</div>
+      <div class="area-module">Enterprise Sales</div>
+      <h3>Win and Systematise Large Enterprise Accounts</h3>
+      <p>Nicholas explicitly stated enterprise sales as his primary weakness and top mentoring need. With one €1M ARR enterprise deal closed and two more in pipeline, repeatability of the enterprise motion is the make-or-break for the Series A narrative. Mentors must address outbound strategy, multi-stakeholder navigation, champion identification, and sales cycle management.</p>
+      <div class="area-kpi"><span>KPI: </span>Number of new enterprise contracts per quarter</div>
+    </div>
+    <div class="area-card">
+      <div class="area-num">02</div>
+      <div class="area-module">Go-to-Market</div>
+      <h3>Build a Scalable GTM Engine for B2C Brand Acquisition</h3>
+      <p>While programmatic ads (2.6× ROAS) and affiliate channels work for SMB, the transition upmarket demands a structured enterprise GTM motion. Additionally, Influeri's AI-generated UGC product requires a separate GTM approach. Mentors should support pipeline structuring, ICP refinement, and marketing-to-sales handoff — areas where Influeri's team acknowledges limited depth.</p>
+      <div class="area-kpi"><span>KPI: </span>% MRR Growth</div>
+    </div>
+    <div class="area-card">
+      <div class="area-num">03</div>
+      <div class="area-module">International Scaling</div>
+      <h3>Prepare US Market Entry and Series A Fundraising</h3>
+      <p>Nicholas plans to relocate to San Francisco in autumn 2026. The company already operates in 15+ markets with no geographic limitations, but US enterprise sales require a fundamentally different approach — warmer intros, different buyer behavior, and Series A-grade storytelling. Mentors must bridge the European-to-US transition and support investor preparation.</p>
+      <div class="area-kpi"><span>KPI: </span>% Revenue from International Markets</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- TOP MENTORS -->
+<div id="top-mentors" class="section section-alt">
+  <div class="section-header">
+    <div class="section-tag">Top Mentors</div>
+    <h2>13 Top Mentors <span style="font-size:1rem;font-weight:400;color:#6b5b8a">— Score ≥ 8.5 / 10</span></h2>
+    <p>Scored notes-first: qualitative Granola transcripts and mentor notes drove scoring; CSV structured data used as secondary validation</p>
+  </div>
+  <div class="mentors-grid">
+
+    <!-- Adriano Accardo -->
+    <div class="mentor-card">
+      <div class="mentor-header">
+        <div class="mentor-score-badge"><div class="score">9.8</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Adriano Accardo <span class="top-badge">TOP</span></div>
+          <a href="https://www.linkedin.com/in/adrianoaccardo" target="_blank" class="mentor-linkedin">linkedin.com/in/adrianoaccardo</a>
+          <div class="mentor-location">📍 Milan, Italy</div>
+        </div>
+        <div class="mentor-area-tag">Enterprise Sales</div>
+      </div>
+      <p class="mentor-rationale">Built TikTok to a €1 billion business from zero across Italy, Spain, Portugal, and Greece; co-founded and sold a SaaS platform. Self-described as "the best sales guy you could ever find." Direct experience scaling creator/influencer platforms at enterprise level — the closest possible match to Influeri's business and its #1 need.</p>
+      <div class="mentor-tags">
+        <span class="tag tag-sector">Creator Economy</span><span class="tag tag-sector">TikTok/Social Media</span><span class="tag tag-sector">Digital Platforms</span>
+        <span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">Go-to-Market</span><span class="tag tag-skill">International Scaling</span>
+        <span class="tag tag-geo">Italy</span><span class="tag tag-geo">EMEA</span>
+      </div>
+      <div class="conf-bar"><div class="conf-fill" style="width:95%"></div></div>
+    </div>
+
+    <!-- Filippo Franco -->
+    <div class="mentor-card">
+      <div class="mentor-header">
+        <div class="mentor-score-badge"><div class="score">9.5</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Filippo Franco <span class="top-badge">TOP</span></div>
+          <a href="https://www.linkedin.com/in/filippo-bruno-franco" target="_blank" class="mentor-linkedin">linkedin.com/in/filippo-bruno-franco</a>
+          <div class="mentor-location">📍 London, UK</div>
+        </div>
+        <div class="mentor-area-tag">Marketing</div>
+      </div>
+      <p class="mentor-rationale">Head of Strategic Initiatives at TikTok Shop EMEA; 7 years at Amazon; active angel investor (CommerceClarity, Loom). Deep hands-on expertise in creator commerce infrastructure, TikTok e-commerce marketplace, and influencer-driven growth. This is Influeri's exact product territory — direct domain expertise at scale.</p>
+      <div class="mentor-tags">
+        <span class="tag tag-sector">TikTok/Creator Economy</span><span class="tag tag-sector">E-commerce</span><span class="tag tag-sector">Marketplace</span>
+        <span class="tag tag-skill">Marketing</span><span class="tag tag-skill">Go-to-Market</span><span class="tag tag-skill">Enterprise Sales</span>
+        <span class="tag tag-geo">UK</span><span class="tag tag-geo">EMEA</span>
+      </div>
+      <div class="conf-bar"><div class="conf-fill" style="width:92%"></div></div>
+    </div>
+
+    <!-- Damian Minski -->
+    <div class="mentor-card">
+      <div class="mentor-header">
+        <div class="mentor-score-badge"><div class="score">9.3</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Damian Minski <span class="top-badge">TOP</span></div>
+          <a href="https://www.linkedin.com/in/damianminski/" target="_blank" class="mentor-linkedin">linkedin.com/in/damianminski</a>
+          <div class="mentor-location">📍 Berlin, Germany</div>
+        </div>
+        <div class="mentor-area-tag">Enterprise Sales</div>
+      </div>
+      <p class="mentor-rationale">Former McKinsey marketing/sales practice (media & technology focus); VP Commercial at Charly (built SMB to 300 clients, €10M, then enterprise motion); now Global Corporate Strategy at BSH. Deep expertise in transitioning B2B SaaS companies from small contracts to enterprise — exactly Influeri's Stage 2 challenge. Granola notes confirmed strong martech and CRM expertise.</p>
+      <div class="mentor-tags">
+        <span class="tag tag-sector">MarTech</span><span class="tag tag-sector">Consumer Brands</span><span class="tag tag-sector">Digital Media</span>
+        <span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">Go-to-Market</span><span class="tag tag-skill">Marketing</span>
+        <span class="tag tag-geo">Germany</span><span class="tag tag-geo">Europe</span>
+      </div>
+      <div class="conf-bar"><div class="conf-fill" style="width:91%"></div></div>
+    </div>
+
+    <!-- Ingo Juraske -->
+    <div class="mentor-card">
+      <div class="mentor-header">
+        <div class="mentor-score-badge"><div class="score">9.0</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Ingo Juraske <span class="top-badge">TOP</span></div>
+          <a href="https://linkedin.com/in/ingo-juraske-60b7382" target="_blank" class="mentor-linkedin">linkedin.com/in/ingo-juraske-60b7382</a>
+          <div class="mentor-location">📍 Berlin, Germany</div>
+        </div>
+        <div class="mentor-area-tag">Go-to-Market</div>
+      </div>
+      <p class="mentor-rationale">Granola notes confirm he directly mentored BlitzHype — a creator commerce infrastructure platform (B2B AI-driven creator performance marketing SaaS), virtually identical to Influeri's business model. Hands-on understanding of the creator economy's B2B commercialization challenges, VC fundraising hurdles, and monetization strategy. Unique contextual mentor.</p>
+      <div class="mentor-tags">
+        <span class="tag tag-sector">Creator Economy</span><span class="tag tag-sector">MarTech</span><span class="tag tag-sector">SaaS</span>
+        <span class="tag tag-skill">Go-to-Market</span><span class="tag tag-skill">B2B Sales</span><span class="tag tag-skill">Pitch & Storytelling</span>
+        <span class="tag tag-geo">Germany</span><span class="tag tag-geo">Europe</span>
+      </div>
+      <div class="conf-bar"><div class="conf-fill" style="width:88%"></div></div>
+    </div>
+
+    <!-- Claude Alexandre -->
+    <div class="mentor-card">
+      <div class="mentor-header">
+        <div class="mentor-score-badge"><div class="score">9.0</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Claude Alexandre <span class="top-badge">TOP</span></div>
+          <a href="https://www.linkedin.com/in/claude-alexandre-50257298/" target="_blank" class="mentor-linkedin">linkedin.com/in/claude-alexandre</a>
+          <div class="mentor-location">📍 Paris, France</div>
+        </div>
+        <div class="mentor-area-tag">Enterprise Sales</div>
+      </div>
+      <p class="mentor-rationale">CMO/CRO-level executive with deep AdTech and digital media background (Fotolia/Adobe); expert in enterprise sales strategy for creative tools, online-to-enterprise transition, and US/EMEA expansion. Notes confirm GTM Asia expertise and acquisition-level commercial skills. Directly addresses Influeri's need to build a repeatable enterprise motion and expand internationally.</p>
+      <div class="mentor-tags">
+        <span class="tag tag-sector">AdTech</span><span class="tag tag-sector">B2B SaaS</span><span class="tag tag-sector">Digital Media</span>
+        <span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">Marketing</span><span class="tag tag-skill">International Scaling</span>
+        <span class="tag tag-geo">France</span><span class="tag tag-geo">USA</span><span class="tag tag-geo">EMEA</span>
+      </div>
+      <div class="conf-bar"><div class="conf-fill" style="width:88%"></div></div>
+    </div>
+
+    <!-- Tao Bauer -->
+    <div class="mentor-card">
+      <div class="mentor-header">
+        <div class="mentor-score-badge"><div class="score">8.8</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Tao Bauer <span class="top-badge">TOP</span></div>
+          <a href="https://www.linkedin.com/in/taobauer" target="_blank" class="mentor-linkedin">linkedin.com/in/taobauer</a>
+          <div class="mentor-location">📍 Frankfurt area, Germany</div>
+        </div>
+        <div class="mentor-area-tag">Enterprise Sales</div>
+      </div>
+      <p class="mentor-rationale">Founded and exited a Martech SaaS company (acquired by a sales tech company); primary expertise in B2B SaaS go-to-market, enterprise software sales, and marketing technology. Granola transcript confirms he is active and engaged with Inovexus. Former founder brings practical operator perspective: "a bit of everything you learn as a SaaS founder." Germany market expertise is a bonus for Influeri's largest European market.</p>
+      <div class="mentor-tags">
+        <span class="tag tag-sector">MarTech</span><span class="tag tag-sector">SaaS</span><span class="tag tag-sector">B2B Software</span>
+        <span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">Go-to-Market</span>
+        <span class="tag tag-geo">Germany</span><span class="tag tag-geo">Europe</span>
+      </div>
+      <div class="conf-bar"><div class="conf-fill" style="width:87%"></div></div>
+    </div>
+
+    <!-- Sylvain Querné -->
+    <div class="mentor-card">
+      <div class="mentor-header">
+        <div class="mentor-score-badge"><div class="score">8.8</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Sylvain Querné <span class="top-badge">TOP</span></div>
+          <a href="https://it.linkedin.com/in/sylvainquerne" target="_blank" class="mentor-linkedin">linkedin.com/in/sylvainquerne</a>
+          <div class="mentor-location">📍 Milan, Italy</div>
+        </div>
+        <div class="mentor-area-tag">Marketing</div>
+      </div>
+      <p class="mentor-rationale">25 years in commercial, tech, startup, and scale-up environments; CSV confirms expertise in Consumer, AI, Data, E-commerce, Media, and Social Media sectors; strong in GTM, business development setup, sales structuration, and AI-native product development. His social media vertical expertise is directly relevant to Influeri's B2C brand client base and AI UGC product.</p>
+      <div class="mentor-tags">
+        <span class="tag tag-sector">Social Media</span><span class="tag tag-sector">E-commerce</span><span class="tag tag-sector">Consumer</span>
+        <span class="tag tag-skill">Go-to-Market</span><span class="tag tag-skill">Marketing</span><span class="tag tag-skill">Enterprise Sales</span>
+        <span class="tag tag-geo">Italy</span><span class="tag tag-geo">France</span><span class="tag tag-geo">Europe</span>
+      </div>
+      <div class="conf-bar"><div class="conf-fill" style="width:86%"></div></div>
+    </div>
+
+    <!-- Céline Fosse -->
+    <div class="mentor-card">
+      <div class="mentor-header">
+        <div class="mentor-score-badge"><div class="score">8.7</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Céline Fosse <span class="top-badge">TOP</span></div>
+          <div class="mentor-linkedin" style="color:#8b7aa6">LinkedIn profile not public</div>
+          <div class="mentor-location">📍 Copenhagen, Denmark</div>
+        </div>
+        <div class="mentor-area-tag">Enterprise Sales</div>
+      </div>
+      <p class="mentor-rationale">Exited SaaS founder with 5 successful exits over 15 years; built integrated marketing/sales/customer success playbooks across SaaS verticals; specializes in helping European companies expand into additional EU markets and the US. Granola transcript confirms she is highly engaged and interested in mentoring. Ideal for Influeri's Series A preparation and US expansion track.</p>
+      <div class="mentor-tags">
+        <span class="tag tag-sector">SaaS</span><span class="tag tag-sector">MarTech</span>
+        <span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">Marketing</span><span class="tag tag-skill">International Scaling</span>
+        <span class="tag tag-geo">Nordics</span><span class="tag tag-geo">Europe</span><span class="tag tag-geo">USA</span>
+      </div>
+      <div class="conf-bar"><div class="conf-fill" style="width:85%"></div></div>
+    </div>
+
+    <!-- Frank Metz -->
+    <div class="mentor-card">
+      <div class="mentor-header">
+        <div class="mentor-score-badge"><div class="score">8.7</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Frank Metz <span class="top-badge">TOP</span></div>
+          <a href="https://www.linkedin.com/in/fmetz" target="_blank" class="mentor-linkedin">linkedin.com/in/fmetz</a>
+          <div class="mentor-location">📍 Cologne, Germany</div>
+        </div>
+        <div class="mentor-area-tag">Marketing</div>
+      </div>
+      <p class="mentor-rationale">Deep expertise in Retail, Marketplace, and E-commerce with strong marketing and general management background; confirmed active in Inovexus mentoring programs (Lemrock kick-off); expert in marketing strategy and marketplace dynamics. Directly relevant to Influeri's B2C brand client segment (retailers, consumer brands) and marketplace business model.</p>
+      <div class="mentor-tags">
+        <span class="tag tag-sector">Retail</span><span class="tag tag-sector">Marketplace</span><span class="tag tag-sector">E-commerce</span>
+        <span class="tag tag-skill">Marketing</span><span class="tag tag-skill">Marketplace</span><span class="tag tag-skill">Go-to-Market</span>
+        <span class="tag tag-geo">Germany</span><span class="tag tag-geo">Europe</span>
+      </div>
+      <div class="conf-bar"><div class="conf-fill" style="width:85%"></div></div>
+    </div>
+
+    <!-- Louis Carle -->
+    <div class="mentor-card">
+      <div class="mentor-header">
+        <div class="mentor-score-badge"><div class="score">8.5</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Louis Carle <span class="top-badge">TOP</span></div>
+          <a href="https://linkedin.com/in/carlelouis" target="_blank" class="mentor-linkedin">linkedin.com/in/carlelouis</a>
+          <div class="mentor-location">📍 Paris, France</div>
+        </div>
+        <div class="mentor-area-tag">Marketing</div>
+      </div>
+      <p class="mentor-rationale">Verified industry expertise in Media, Marketing, and Social Media; noted PR and pitch storytelling expert (publishing a book in May 2026 on decision-making for entrepreneurs). Strong media ecosystem network in France and Europe. Valuable for Influeri's brand positioning, media buyer relationships, and B2C brand client outreach narrative.</p>
+      <div class="mentor-tags">
+        <span class="tag tag-sector">Media</span><span class="tag tag-sector">Marketing</span><span class="tag tag-sector">Social Media</span>
+        <span class="tag tag-skill">Marketing</span><span class="tag tag-skill">PR</span><span class="tag tag-skill">Go-to-Market</span>
+        <span class="tag tag-geo">France</span><span class="tag tag-geo">Europe</span>
+      </div>
+      <div class="conf-bar"><div class="conf-fill" style="width:83%"></div></div>
+    </div>
+
+    <!-- Matthieu Boutard -->
+    <div class="mentor-card">
+      <div class="mentor-header">
+        <div class="mentor-score-badge"><div class="score">8.5</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Matthieu Boutard <span class="top-badge">TOP</span></div>
+          <a href="https://www.linkedin.com/in/matthieu-side-side/" target="_blank" class="mentor-linkedin">linkedin.com/in/matthieu-side-side</a>
+          <div class="mentor-location">📍 Nice, France</div>
+        </div>
+        <div class="mentor-area-tag">Marketing</div>
+      </div>
+      <p class="mentor-rationale">Scaled Bodyguard (AI-powered social media content moderation) from startup to €54K MRR; deep expertise in social media platforms, GTM for Martech/Entertainment/Gaming, and AI-powered content tools. His experience with AI on social media infrastructure maps directly onto Influeri's AI-generated UGC layer — a rare and valuable perspective on the second product development track.</p>
+      <div class="mentor-tags">
+        <span class="tag tag-sector">Social Media</span><span class="tag tag-sector">MarTech</span><span class="tag tag-sector">AI Content</span>
+        <span class="tag tag-skill">Go-to-Market</span><span class="tag tag-skill">Marketing</span><span class="tag tag-skill">Product Development</span>
+        <span class="tag tag-geo">France</span><span class="tag tag-geo">Europe</span>
+      </div>
+      <div class="conf-bar"><div class="conf-fill" style="width:83%"></div></div>
+    </div>
+
+    <!-- Arnaud Collin -->
+    <div class="mentor-card">
+      <div class="mentor-header">
+        <div class="mentor-score-badge"><div class="score">8.5</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Arnaud Collin <span class="top-badge">TOP</span></div>
+          <a href="https://www.linkedin.com/in/arnaudcollin/" target="_blank" class="mentor-linkedin">linkedin.com/in/arnaudcollin</a>
+          <div class="mentor-location">📍 Paris, France</div>
+        </div>
+        <div class="mentor-area-tag">Go-to-Market</div>
+      </div>
+      <p class="mentor-rationale">Ex-eBay/Amazon (14 years Silicon Valley); CRO at Vestiaire Collective; HEC-BCG background. Marketplace and GTM expert with direct US market experience; specializes in pricing strategy and UX for marketplace models. Covers Influeri's marketplace business model depth and US expansion — notes confirm interest in B2B with clear revenue and potential GP status.</p>
+      <div class="mentor-tags">
+        <span class="tag tag-sector">Marketplace</span><span class="tag tag-sector">E-commerce</span><span class="tag tag-sector">SaaS</span>
+        <span class="tag tag-skill">Go-to-Market</span><span class="tag tag-skill">Pricing Strategy</span><span class="tag tag-skill">International Scaling</span>
+        <span class="tag tag-geo">France</span><span class="tag tag-geo">USA</span>
+      </div>
+      <div class="conf-bar"><div class="conf-fill" style="width:83%"></div></div>
+    </div>
+
+    <!-- Matteo Aliotta -->
+    <div class="mentor-card">
+      <div class="mentor-header">
+        <div class="mentor-score-badge"><div class="score">8.5</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Matteo Aliotta <span class="top-badge">TOP</span></div>
+          <a href="https://www.linkedin.com/in/matteo-aliotta" target="_blank" class="mentor-linkedin">linkedin.com/in/matteo-aliotta</a>
+          <div class="mentor-location">📍 Rome, Italy</div>
+        </div>
+        <div class="mentor-area-tag">Marketing</div>
+      </div>
+      <p class="mentor-rationale">CEO of LTV, a growth consulting firm for startups and multinationals; professor at POLIMI/Luiss Business Schools; expertise in growth marketing, LTV/CAC optimization, and product-led growth. Notes confirm strong interest in Inovexus community and Italian deal flow. Directly supports Influeri's marketing-led growth strategy and unit economics optimization.</p>
+      <div class="mentor-tags">
+        <span class="tag tag-sector">Marketing</span><span class="tag tag-sector">Growth</span><span class="tag tag-sector">SaaS</span>
+        <span class="tag tag-skill">Marketing</span><span class="tag tag-skill">Go-to-Market</span><span class="tag tag-skill">Growth</span>
+        <span class="tag tag-geo">Italy</span><span class="tag tag-geo">Europe</span>
+      </div>
+      <div class="conf-bar"><div class="conf-fill" style="width:83%"></div></div>
+    </div>
+
+  </div><!-- end mentors-grid -->
+</div>
+
+<div class="divider"></div>
+
+<!-- QUALIFIED MENTORS -->
+<div id="qualified-mentors" class="section">
+  <div class="section-header">
+    <div class="section-tag">Qualified Mentors</div>
+    <h2>20 Qualified Mentors <span style="font-size:1rem;font-weight:400;color:#6b5b8a">— Score 7.0–8.4</span></h2>
+    <p>Strong complementary profiles; recommended for secondary matching or targeted 1–2 session engagements</p>
+  </div>
+  <div class="mentors-grid">
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">8.3</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Laurence Lafont</div>
+          <a href="https://www.linkedin.com/in/laurence-lafont" target="_blank" class="mentor-linkedin">linkedin.com/in/laurence-lafont</a>
+          <div class="mentor-location">📍 Paris, France</div>
+        </div>
+        <div class="mentor-area-tag">Enterprise Sales</div>
+      </div>
+      <p class="mentor-rationale">VP Strategic Industries EMEA at Google; COO France at Microsoft; confirmed she can help secure major cloud partnerships for portfolio startups. Top-tier EMEA enterprise GTM network — strong asset for Influeri's outreach to Motorola, Alibaba, and similar enterprise clients.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">Tech</span><span class="tag tag-sector">Cloud</span><span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">International Scaling</span><span class="tag tag-geo">France</span><span class="tag tag-geo">EMEA</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:81%"></div></div>
+    </div>
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">8.2</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Aurelie Tu</div>
+          <a href="https://www.linkedin.com/in/aurelie-t-3178536/" target="_blank" class="mentor-linkedin">linkedin.com/in/aurelie-t-3178536</a>
+          <div class="mentor-location">📍 Berlin, Germany</div>
+        </div>
+        <div class="mentor-area-tag">Marketing</div>
+      </div>
+      <p class="mentor-rationale">Creative direction expert (Nike, Adidas); deep brand storytelling and creator-brand collaboration expertise; actively mentored Sneakmart through Inovexus. Her creator-brand relationship knowledge is highly valuable for Influeri's core marketplace dynamic.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">Consumer Brands</span><span class="tag tag-sector">Fashion</span><span class="tag tag-skill">Branding</span><span class="tag tag-skill">Marketing</span><span class="tag tag-geo">Germany</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:80%"></div></div>
+    </div>
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">8.0</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Julien Gautier</div>
+          <a href="https://linkedin.com/in/julien-gautier-397a7a26" target="_blank" class="mentor-linkedin">linkedin.com/in/julien-gautier</a>
+          <div class="mentor-location">📍 Rouen, France</div>
+        </div>
+        <div class="mentor-area-tag">Marketing</div>
+      </div>
+      <p class="mentor-rationale">Marketing expertise with finance and general management background; confirmed active in Inovexus ecosystem; relevant for Influeri's structured marketing function build-out and commercial scaling.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">Marketing</span><span class="tag tag-skill">Marketing</span><span class="tag tag-skill">Go-to-Market</span><span class="tag tag-geo">France</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:79%"></div></div>
+    </div>
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">8.0</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Vincent Bobin</div>
+          <a href="https://www.linkedin.com/in/vincentbobin" target="_blank" class="mentor-linkedin">linkedin.com/in/vincentbobin</a>
+          <div class="mentor-location">📍 Paris, France</div>
+        </div>
+        <div class="mentor-area-tag">Enterprise Sales</div>
+      </div>
+      <p class="mentor-rationale">Marketplace and Social Media sector expertise; runs enterprise sales workshops (POUKA methodology) focused on long and complex B2B sales cycles. Directly teaches the skills Nicholas identified as his main weakness.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">Marketplace</span><span class="tag tag-sector">Social Media</span><span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">Sales</span><span class="tag tag-geo">France</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:78%"></div></div>
+    </div>
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">8.0</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Yohan Stern</div>
+          <a href="https://linkedin.com/in/yohan-stern" target="_blank" class="mentor-linkedin">linkedin.com/in/yohan-stern</a>
+          <div class="mentor-location">📍 Marina del Rey, USA</div>
+        </div>
+        <div class="mentor-area-tag">International Scaling</div>
+      </div>
+      <p class="mentor-rationale">Media sector expert based in the US; expertise in fundraising, scaling, go-to-market, and mobile; critical asset for Influeri's US market entry and Series A fundraising — one of the few US-based mentors with media sector depth and active network.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">Media</span><span class="tag tag-sector">Mobile</span><span class="tag tag-skill">International Scaling</span><span class="tag tag-skill">Fundraising</span><span class="tag tag-geo">USA</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:78%"></div></div>
+    </div>
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">8.0</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Jean-Chris Lesbros</div>
+          <a href="https://www.linkedin.com/in/jeanchrislesbros" target="_blank" class="mentor-linkedin">linkedin.com/in/jeanchrislesbros</a>
+          <div class="mentor-location">📍 Barcelona, Spain</div>
+        </div>
+        <div class="mentor-area-tag">Marketing</div>
+      </div>
+      <p class="mentor-rationale">Retail/advertising mentor with growth and scaling expertise; recently exited his own company; deep practical knowledge in advertising campaign operations — directly relevant to Influeri's B2C brand clients who are media buyers.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">Retail</span><span class="tag tag-sector">Advertising</span><span class="tag tag-skill">Marketing</span><span class="tag tag-skill">Go-to-Market</span><span class="tag tag-geo">Spain</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:79%"></div></div>
+    </div>
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">8.0</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Thanassis Thomopoulos</div>
+          <a href="https://www.linkedin.com/in/thanassisthomopoulos" target="_blank" class="mentor-linkedin">linkedin.com/in/thanassisthomopoulos</a>
+          <div class="mentor-location">📍 Greece</div>
+        </div>
+        <div class="mentor-area-tag">Marketing</div>
+      </div>
+      <p class="mentor-rationale">Data, marketing, and analytics expertise in the marketplace and consumer sectors; active in Inovexus onboarding process. Supports Influeri's data-driven campaign reporting layer and marketplace analytics capabilities.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">Marketplace</span><span class="tag tag-sector">Consumer</span><span class="tag tag-skill">Marketing</span><span class="tag tag-skill">Data</span><span class="tag tag-geo">Greece</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:78%"></div></div>
+    </div>
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">7.8</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Loic Tardy</div>
+          <a href="https://linkedin.com/in/loic-tardy-94ab3a4" target="_blank" class="mentor-linkedin">linkedin.com/in/loic-tardy</a>
+          <div class="mentor-location">📍 France</div>
+        </div>
+        <div class="mentor-area-tag">Marketing</div>
+      </div>
+      <p class="mentor-rationale">Marketing expert in the retail sector with hands-on mentoring experience in startup contexts. Relevant for Influeri's B2C retail brand client acquisition strategy.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">Retail</span><span class="tag tag-sector">Consumer</span><span class="tag tag-skill">Marketing</span><span class="tag tag-geo">France</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:77%"></div></div>
+    </div>
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">7.8</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Mark Dunning</div>
+          <a href="https://www.linkedin.com/in/markiedunning" target="_blank" class="mentor-linkedin">linkedin.com/in/markiedunning</a>
+          <div class="mentor-location">📍 Barcelona, Spain</div>
+        </div>
+        <div class="mentor-area-tag">Marketing</div>
+      </div>
+      <p class="mentor-rationale">Data and AI expert; confirmed active lead mentor (Aegir program); strong in data-driven decision-making and analytics. Supports Influeri's AI-generated UGC layer development and campaign performance analytics infrastructure.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">Data</span><span class="tag tag-sector">AI</span><span class="tag tag-skill">Marketing</span><span class="tag tag-skill">AI Integration</span><span class="tag tag-geo">Spain</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:77%"></div></div>
+    </div>
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">7.8</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Louis Portal</div>
+          <a href="https://www.linkedin.com/in/louis-portal-7bb22040" target="_blank" class="mentor-linkedin">linkedin.com/in/louis-portal</a>
+          <div class="mentor-location">📍 Zürich, Switzerland</div>
+        </div>
+        <div class="mentor-area-tag">Enterprise Sales</div>
+      </div>
+      <p class="mentor-rationale">Internationalization, business operations, and sales expertise in Fashion, Retail, E-commerce, and Travel; active in Inovexus operating partner network. Strong European B2C brand network directly relevant to Influeri's enterprise client vertical.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">Fashion</span><span class="tag tag-sector">Retail</span><span class="tag tag-sector">E-commerce</span><span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">International Scaling</span><span class="tag tag-geo">Switzerland</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:76%"></div></div>
+    </div>
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">7.5</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Jonatan Håkansson</div>
+          <a href="http://se.linkedin.com/in/jonatanhakansson" target="_blank" class="mentor-linkedin">linkedin.com/in/jonatanhakansson</a>
+          <div class="mentor-location">📍 Stockholm, Sweden</div>
+        </div>
+        <div class="mentor-area-tag">Direct Sales</div>
+      </div>
+      <p class="mentor-rationale">Sales and GTM expert based in Stockholm — Influeri's home market; deep knowledge of the Nordic enterprise tech ecosystem. Valuable for anchoring Swedish enterprise client relationships and credibility with domestic accounts ahead of the US move.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">Tech</span><span class="tag tag-sector">SaaS</span><span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">Go-to-Market</span><span class="tag tag-geo">Nordics</span><span class="tag tag-geo">Sweden</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:74%"></div></div>
+    </div>
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">7.5</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Lucie Poisson</div>
+          <a href="https://www.linkedin.com/in/lucie-poisson-lp/" target="_blank" class="mentor-linkedin">linkedin.com/in/lucie-poisson-lp</a>
+          <div class="mentor-location">📍 Karlsruhe, Germany</div>
+        </div>
+        <div class="mentor-area-tag">Marketing</div>
+      </div>
+      <p class="mentor-rationale">Marketing, SaaS, and B2B specialist actively working with Le Gratin startup through Inovexus (confirmed Granola notes); practical expertise in inbound marketing, SaaS brand positioning, and marketing strategy. Relevant for Influeri's marketing-led growth initiatives.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">Marketing</span><span class="tag tag-sector">SaaS</span><span class="tag tag-skill">Marketing</span><span class="tag tag-skill">Go-to-Market</span><span class="tag tag-geo">Germany</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:74%"></div></div>
+    </div>
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">7.5</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Valeria Castelletto</div>
+          <a href="https://www.linkedin.com/in/valeria-castelletto-1356b815" target="_blank" class="mentor-linkedin">linkedin.com/in/valeria-castelletto</a>
+          <div class="mentor-location">📍 France</div>
+        </div>
+        <div class="mentor-area-tag">Marketing</div>
+      </div>
+      <p class="mentor-rationale">Founding partner of Unicraft, specialising in strategy, platform creation, and market launch for SaaS; GTM and UX expertise; confirmed mentor in Inovexus community. Supports Influeri's product-led growth strategies and platform UX improvement.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">SaaS</span><span class="tag tag-sector">Marketing</span><span class="tag tag-skill">Marketing</span><span class="tag tag-skill">Go-to-Market</span><span class="tag tag-skill">UX</span><span class="tag tag-geo">France</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:73%"></div></div>
+    </div>
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">7.5</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Jean-David Habib</div>
+          <a href="https://linkedin.com/in/jean-david-habib-b6605035" target="_blank" class="mentor-linkedin">linkedin.com/in/jean-david-habib</a>
+          <div class="mentor-location">📍 United Kingdom</div>
+        </div>
+        <div class="mentor-area-tag">Marketing</div>
+      </div>
+      <p class="mentor-rationale">Marketplace, e-commerce, and retail expertise; general management and marketing acquisition background. Relevant for Influeri's marketplace model and European B2C brand client acquisition strategy.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">E-commerce</span><span class="tag tag-sector">Marketplace</span><span class="tag tag-sector">Retail</span><span class="tag tag-skill">Marketing</span><span class="tag tag-geo">UK</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:73%"></div></div>
+    </div>
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">7.5</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Borislav Kiprin</div>
+          <a href="https://www.linkedin.com/in/borislavkiprin/" target="_blank" class="mentor-linkedin">linkedin.com/in/borislavkiprin</a>
+          <div class="mentor-location">📍 Munich, Germany</div>
+        </div>
+        <div class="mentor-area-tag">Marketing</div>
+      </div>
+      <p class="mentor-rationale">Experienced B2B digital marketer with SaaS, data, KPI definition, and marketing expertise; deep full-funnel digital marketing background. Supports Influeri's marketing operations, KPI tracking, and programmatic advertising strategy.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">Marketing</span><span class="tag tag-sector">SaaS</span><span class="tag tag-skill">Marketing</span><span class="tag tag-skill">KPI Definition</span><span class="tag tag-geo">Germany</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:73%"></div></div>
+    </div>
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">7.5</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Roel Naessens</div>
+          <div class="mentor-linkedin" style="color:#8b7aa6">LinkedIn profile not captured</div>
+          <div class="mentor-location">📍 Belgium</div>
+        </div>
+        <div class="mentor-area-tag">Enterprise Sales</div>
+      </div>
+      <p class="mentor-rationale">Tech, Consumer, and Finance expertise; confirmed active in Inovexus mentoring programs (participated in Glober AI kick-off session); practical experience in consumer tech transitions and enterprise B2B sales. Relevant secondary enterprise sales mentor.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">Tech</span><span class="tag tag-sector">Consumer</span><span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">Go-to-Market</span><span class="tag tag-geo">Belgium</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:73%"></div></div>
+    </div>
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">7.3</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Corentin Cadet</div>
+          <a href="https://linkedin.com/in/corentincadet" target="_blank" class="mentor-linkedin">linkedin.com/in/corentincadet</a>
+          <div class="mentor-location">📍 Paris, France</div>
+        </div>
+        <div class="mentor-area-tag">Marketing</div>
+      </div>
+      <p class="mentor-rationale">Media industry expert running an agency serving startup clients; Granola notes show active in Inovexus community. His media ecosystem relationships are relevant for Influeri's brand marketing strategy and agency-referral acquisition channel.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">Media</span><span class="tag tag-sector">Marketing</span><span class="tag tag-skill">Marketing</span><span class="tag tag-geo">France</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:71%"></div></div>
+    </div>
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">7.2</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Laurent Windenberger</div>
+          <a href="https://www.linkedin.com/in/laurent-windenberger-07ab412" target="_blank" class="mentor-linkedin">linkedin.com/in/laurent-windenberger</a>
+          <div class="mentor-location">📍 Paris, France</div>
+        </div>
+        <div class="mentor-area-tag">Enterprise Sales</div>
+      </div>
+      <p class="mentor-rationale">Expert in B2C retail, strategic partnerships, manufacturing, and corporate strategy; active mentor sharing deal flow through the Rice Club initiative. B2C retail brand network is relevant to Influeri's enterprise client acquisition.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">Retail</span><span class="tag tag-sector">B2C</span><span class="tag tag-skill">Strategic Partnerships</span><span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-geo">France</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:70%"></div></div>
+    </div>
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">7.2</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Sixte De Romblay</div>
+          <a href="https://www.linkedin.com/in/sixte-de-romblay-9802088" target="_blank" class="mentor-linkedin">linkedin.com/in/sixte-de-romblay</a>
+          <div class="mentor-location">📍 Bordeaux, France</div>
+        </div>
+        <div class="mentor-area-tag">Go-to-Market</div>
+      </div>
+      <p class="mentor-rationale">Marketplace and retail e-commerce specialist; confirmed active in Inovexus community. His marketplace model expertise is directly applicable to Influeri's B2B marketplace infrastructure and take-rate dynamics.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">Marketplace</span><span class="tag tag-sector">Retail</span><span class="tag tag-skill">Marketplace</span><span class="tag tag-skill">Go-to-Market</span><span class="tag tag-geo">France</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:70%"></div></div>
+    </div>
+
+    <div class="mentor-card qualified">
+      <div class="mentor-header">
+        <div class="mentor-score-badge" style="background:linear-gradient(135deg,#3b1878,#6d28d9)"><div class="score" style="font-size:1.2rem">7.2</div><div class="score-label">Score</div></div>
+        <div class="mentor-info">
+          <div class="mentor-name">Sharad Harjai</div>
+          <a href="https://www.linkedin.com/in/sharadharjai/" target="_blank" class="mentor-linkedin">linkedin.com/in/sharadharjai</a>
+          <div class="mentor-location">📍 Berlin, Germany</div>
+        </div>
+        <div class="mentor-area-tag">Marketing</div>
+      </div>
+      <p class="mentor-rationale">B2C marketplace expert with growth and marketing expertise; lived in New York; specific expertise in growth marketing for B2C marketplace platforms. Supports Influeri's marketplace-specific growth strategy and programmatic ad ROAS optimisation.</p>
+      <div class="mentor-tags"><span class="tag tag-sector">B2C</span><span class="tag tag-sector">Marketplace</span><span class="tag tag-skill">Marketing</span><span class="tag tag-skill">Growth</span><span class="tag tag-geo">Germany</span><span class="tag tag-geo">USA</span></div>
+      <div class="conf-bar"><div class="conf-fill" style="width:70%"></div></div>
+    </div>
+
+  </div><!-- end qualified grid -->
+</div>
+
+<div class="divider"></div>
+
+<!-- PERKS -->
+<div id="perks" class="section section-alt">
+  <div class="section-header">
+    <div class="section-tag">Suggested Perks</div>
+    <h2>5 Recommended Perks for Influeri</h2>
+    <p>Selected from available Inovexus perks catalogue based on Influeri's business model, stated needs, and mentoring area alignment</p>
+  </div>
+  <div class="perks-grid">
+    <div class="perk-card">
+      <div class="perk-icon">☁️</div>
+      <div class="perk-label">Infrastructure</div>
+      <h4>AWS / Google Cloud Credits</h4>
+      <p>Influeri's 200M+ creator database and AI-generated UGC engine require significant cloud compute and storage. Up to $350K in credits available via Inovexus partner programme — directly reduces infrastructure burn as UGC layer scales.</p>
+    </div>
+    <div class="perk-card">
+      <div class="perk-icon">🤝</div>
+      <div class="perk-label">CRM & Sales</div>
+      <h4>HubSpot / Salesforce for Startups</h4>
+      <p>Nicholas explicitly acknowledged weak enterprise sales infrastructure. A premium CRM at startup terms would accelerate the pipeline structuring, enterprise outbound, and deal tracking that mentors will help implement — addressing the #1 bottleneck.</p>
+    </div>
+    <div class="perk-card">
+      <div class="perk-icon">⚖️</div>
+      <div class="perk-label">Legal</div>
+      <h4>Legal Support (DLA Piper / Partner Network)</h4>
+      <p>Influeri has Carl Schwieler (DLA Piper Partner) on the board, but US market entry requires dedicated legal structuring. Inovexus legal perks covering US entity formation, IP protection, and creator contract templates would reduce cost-of-entry significantly.</p>
+    </div>
+    <div class="perk-card">
+      <div class="perk-icon">📊</div>
+      <div class="perk-label">Analytics</div>
+      <h4>Mixpanel / Amplitude Analytics</h4>
+      <p>Influeri's product relies heavily on campaign performance reporting. Enterprise-grade product analytics would help optimise the creator matching algorithm, improve platform retention, and provide the data story investors need for the Series A narrative.</p>
+    </div>
+    <div class="perk-card">
+      <div class="perk-icon">🌍</div>
+      <div class="perk-label">Expansion</div>
+      <h4>US Soft Landing / EuraTech</h4>
+      <p>Nicholas plans to relocate to San Francisco in autumn 2026. A US soft landing programme (office access, legal presence, investor network intro) aligned with the Inovexus network would directly accelerate the market entry timeline and Series A positioning.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="section">
+  <div class="section-header">
+    <div class="section-tag">Visual Dashboard</div>
+    <h2>Mentor Matching Analytics</h2>
+    <p>Based on full evaluation of 505 mentor profiles · Data reflects Top + Qualified tiers</p>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h4>Score Distribution — Top + Qualified (33 Mentors)</h4>
+      <canvas id="scoreHistogram"></canvas>
+    </div>
+    <div class="chart-card">
+      <h4>Confidence Level Distribution</h4>
+      <canvas id="confidenceDist"></canvas>
+    </div>
+    <div class="chart-card">
+      <h4>Geographic Distribution</h4>
+      <canvas id="geoDist"></canvas>
+    </div>
+    <div class="chart-card">
+      <h4>Mentoring Area Distribution</h4>
+      <canvas id="areaDist"></canvas>
+    </div>
+    <div class="chart-card">
+      <h4>Sector Expertise Distribution</h4>
+      <canvas id="sectorDist"></canvas>
+    </div>
+    <div class="chart-card">
+      <h4>Functional Skills Distribution</h4>
+      <canvas id="skillDist"></canvas>
+    </div>
+    <div class="chart-card chart-full">
+      <h4>Global Confidence Score — Influeri vs. Inovexus Portfolio Benchmark (ranked)</h4>
+      <canvas id="benchmarkChart" style="max-height:260px"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="background:linear-gradient(135deg,#1a0533,#3b1876);color:rgba(255,255,255,0.6);padding:1.5rem 2.5rem;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;flex-wrap:wrap;gap:0.5rem">
+  <span>Inovexus · Founders Club · Mentor Matching Report — Influeri</span>
+  <span>Generated: June 29, 2026 · Methodology: Notes-First Dual-Layer Scoring · 505 mentors evaluated</span>
+  <span style="color:#e879f9">Confidential — Investment Committee Grade</span>
+</div>
+
+</div><!-- end container -->
+
+<script>
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.color = '#4a3f6b';
+
+const purple = '#7c3aed';
+const pink = '#e879f9';
+const light = '#ede0ff';
+const dark = '#1a0533';
+const grad = (ctx, c1, c2) => {
+  const g = ctx.createLinearGradient(0, 0, 0, 200);
+  g.addColorStop(0, c1); g.addColorStop(1, c2); return g;
+};
+
+// 1. Score Histogram
+const shCtx = document.getElementById('scoreHistogram').getContext('2d');
+new Chart(shCtx, {
+  type: 'bar',
+  data: {
+    labels: ['7.0–7.4','7.5–7.9','8.0–8.4','8.5–8.9','9.0–9.4','9.5–9.8'],
+    datasets: [{
+      label: 'Mentors',
+      data: [4, 10, 7, 7, 3, 2],
+      backgroundColor: [light,'#d8b4fe','#c084fc',purple,'#5b21b6',dark],
+      borderRadius: 6
+    }]
+  },
+  options: {responsive:true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,grid:{color:'#f0e8ff'}}}}
+});
+
+// 2. Confidence distribution
+const cdCtx = document.getElementById('confidenceDist').getContext('2d');
+new Chart(cdCtx, {
+  type: 'bar',
+  indexAxis: 'y',
+  data: {
+    labels: ['High (≥8.5)','Good (7.5–8.4)','Moderate (7.0–7.4)'],
+    datasets: [{
+      data: [13, 14, 6],
+      backgroundColor: [pink, purple, '#9333ea'],
+      borderRadius: 6
+    }]
+  },
+  options: {responsive:true, plugins:{legend:{display:false}}, scales:{x:{beginAtZero:true, grid:{color:'#f0e8ff'}}}}
+});
+
+// 3. Geo distribution
+const gdCtx = document.getElementById('geoDist').getContext('2d');
+new Chart(gdCtx, {
+  type: 'doughnut',
+  data: {
+    labels: ['France','Germany','Italy','UK','Europe (other)','USA','Nordics'],
+    datasets: [{
+      data: [9, 7, 4, 2, 5, 2, 4],
+      backgroundColor: ['#7c3aed','#a855f7','#c084fc','#e879f9','#d946ef','#9333ea','#6d28d9'],
+      borderWidth: 0
+    }]
+  },
+  options: {responsive:true, plugins:{legend:{position:'right', labels:{font:{size:10}}}}}
+});
+
+// 4. Area distribution
+const adCtx = document.getElementById('areaDist').getContext('2d');
+new Chart(adCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Enterprise Sales','Marketing','Go-to-Market','International Scaling','Direct Sales'],
+    datasets: [{
+      data: [11, 15, 4, 2, 1],
+      backgroundColor: [dark, pink, purple, '#6d28d9', '#9333ea'],
+      borderRadius: 6
+    }]
+  },
+  options: {responsive:true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true, grid:{color:'#f0e8ff'}}, x:{ticks:{font:{size:9}}}}}
+});
+
+// 5. Sector expertise
+const seCtx = document.getElementById('sectorDist').getContext('2d');
+new Chart(seCtx, {
+  type: 'bar',
+  indexAxis: 'y',
+  data: {
+    labels: ['Marketing/MarTech','Marketplace','E-commerce/Retail','SaaS/B2B Software','Social Media','Creator Economy','AdTech/Digital Media','Data/AI'],
+    datasets: [{
+      data: [14, 9, 10, 8, 6, 3, 4, 4],
+      backgroundColor: [pink, purple, '#a855f7', '#7c3aed', '#d946ef', '#e879f9', '#9333ea', '#6d28d9'],
+      borderRadius: 5
+    }]
+  },
+  options: {responsive:true, plugins:{legend:{display:false}}, scales:{x:{beginAtZero:true, grid:{color:'#f0e8ff'}}, y:{ticks:{font:{size:9}}}}}
+});
+
+// 6. Skills distribution
+const skCtx = document.getElementById('skillDist').getContext('2d');
+new Chart(skCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Enterprise Sales','Marketing','Go-to-Market','International Scaling','Pricing Strategy','Fundraising','AI Integration','Partnerships'],
+    datasets: [{
+      data: [11, 19, 15, 6, 3, 4, 3, 3],
+      backgroundColor: grad(skCtx, pink, '#6d28d9'),
+      borderRadius: 5
+    }]
+  },
+  options: {responsive:true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true, grid:{color:'#f0e8ff'}}, x:{ticks:{font:{size:9}}}}}
+});
+
+// 7. Benchmark Chart
+const bcCtx = document.getElementById('benchmarkChart').getContext('2d');
+const benchData = [
+  {label:'Flumes', score:8.8},
+  {label:'Kinvault', score:8.5},
+  {label:'Owuba', score:8.4},
+  {label:'Sumbios', score:8.3},
+  {label:'Lili For Life', score:8.2},
+  {label:'Intelligent Core', score:8.2},
+  {label:'Influeri', score:7.9, current:true},
+  {label:'Tellis.ai', score:8.0},
+  {label:'Boon.ai', score:7.8},
+  {label:'Saveria', score:7.8},
+  {label:'Nerva', score:7.6},
+  {label:'Blumana', score:7.0},
+  {label:'Glober AI', score:6.9},
+];
+benchData.sort((a,b)=>b.score-a.score);
+new Chart(bcCtx, {
+  type: 'bar',
+  data: {
+    labels: benchData.map(d=>d.label),
+    datasets: [{
+      data: benchData.map(d=>d.score),
+      backgroundColor: benchData.map(d=>d.current ? pink : light),
+      borderColor: benchData.map(d=>d.current ? '#9333ea' : '#c084fc'),
+      borderWidth: benchData.map(d=>d.current ? 2 : 1),
+      borderRadius: 6
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: {display:false},
+      tooltip: {callbacks:{label: ctx => ` ${ctx.parsed.y.toFixed(1)} / 10 Global Confidence`}}
+    },
+    scales: {
+      y: {min:6, max:10, grid:{color:'#f0e8ff'}, ticks:{callback:v=>v+'/10'}},
+      x: {ticks:{font:{size:11}}}
+    }
+  }
+});
+</script>
+</body>
+</html>
